@@ -1,0 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================
+   NoteRemind - Stylesheet
+   Hanya CSS yang diubah. index.html & script.js tetap asli.
+   ========================================================== */
+
+:root {
+    --primary: #6d5dfc;
+    --primary-dark: #5846e8;
+    --accent: #ec4899;
+    --ink: #1e1b4b;
+    --text: #3f3d56;
+    --muted: #8583a3;
+    --line: #e4e1fb;
+    --soft: #f6f5ff;
+    --card: #ffffff;
+    --high: #ef4444;
+    --medium: #f59e0b;
+    --low: #10b981;
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(88, 70, 232, 0.10);
+    --shadow-hover: 0 16px 38px rgba(88, 70, 232, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    padding: 36px 16px 60px;
+    min-height: 100vh;
+    background-color: #f3f1ff;
+    background-image:
+        radial-gradient(circle at 12% 8%, rgba(109, 93, 252, 0.22), transparent 38%),
+        radial-gradient(circle at 90% 18%, rgba(236, 72, 153, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.16), transparent 40%);
+    background-attachment: fixed;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+.container {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeUp 0.6s ease both;
+}
+
+header::before {
+    content: "📝";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    font-size: 1.9rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    box-shadow: 0 12px 28px rgba(109, 93, 252, 0.40);
+    margin-bottom: 14px;
+    transform: rotate(-6deg);
+}
+
+header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--primary);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* ---------- Form ---------- */
+.form-card {
+    position: relative;
+    background: var(--card);
+    padding: 28px 26px 26px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    margin-bottom: 22px;
+    overflow: hidden;
+    animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--primary), var(--accent), #38bdf8);
+}
+
+.form-group {
+    margin-bottom: 16px;
+    flex: 1;
+    min-width: 220px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 7px;
+    color: var(--ink);
+    letter-spacing: 0.2px;
+}
+
+input[type="text"],
+input[type="datetime-local"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--line);
+    background: var(--soft);
+    color: var(--ink);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #aaa8c6;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+    border-color: #cfcaf8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(109, 93, 252, 0.15);
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236d5dfc' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    margin-top: 4px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(109, 93, 252, 0.35);
+    transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 14px 28px rgba(109, 93, 252, 0.45);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.toolbar input {
+    flex: 2;
+    padding-left: 42px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238583a3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.5' y2='16.5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+}
+
+.toolbar select {
+    flex: 1;
+}
+
+/* ---------- Daftar catatan ---------- */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.note-card {
+    position: relative;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 20px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-top: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.note-card.priority-high {
+    border-top-color: var(--high);
+}
+
+.note-card.priority-medium {
+    border-top-color: var(--medium);
+}
+
+.note-card.priority-low {
+    border-top-color: var(--low);
+}
+
+.note-card.completed {
+    opacity: 0.7;
+    background: #f1f0f9;
+    box-shadow: none;
+}
+
+.note-card.completed:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.note-card.completed .note-title,
+.note-card.completed .note-body {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.note-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.badge {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-medium {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-low {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.note-body {
+    font-size: 0.92rem;
+    color: var(--text);
+    margin-bottom: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.note-reminder {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    background: #eeebff;
+    padding: 7px 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.note-reminder.overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+.note-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+}
+
+.note-actions button {
+    flex: 1;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s, color 0.2s;
+}
+
+.note-actions button:hover {
+    transform: translateY(-1px);
+}
+
+.btn-done {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.btn-done:hover {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.btn-delete {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-delete:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+/* ---------- Kosong ---------- */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px dashed #cfcaf8;
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.empty-state::before {
+    content: "🗒️";
+    display: block;
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+}
+
+/* ---------- Animasi ---------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .form-card {
+        padding: 22px 18px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+}

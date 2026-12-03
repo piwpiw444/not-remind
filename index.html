@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteRemind - Notebook & Pengingat Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NoteRemind</h1>
+            <p>Catatan &amp; Pengingat Harian Sederhana</p>
+        </header>
+
+        <section class="form-card">
+            <form id="noteForm">
+                <div class="form-group">
+                    <label for="title">Judul Catatan / Tugas</label>
+                    <input type="text" id="title" placeholder="Contoh: Kumpulkan tugas kuliah" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Isi Catatan</label>
+                    <textarea id="content" rows="3" placeholder="Tulis detail catatan di sini..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reminderDate">Waktu Pengingat (Opsional)</label>
+                        <input type="datetime-local" id="reminderDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Prioritas</label>
+                        <select id="priority">
+                            <option value="low">Rendah</option>
+                            <option value="medium" selected>Sedang</option>
+                            <option value="high">Tinggi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">+ Simpan Catatan</button>
+            </form>
+        </section>
+
+        <section class="toolbar">
+            <input type="text" id="searchInput" placeholder="Cari catatan...">
+            <select id="filterStatus">
+                <option value="all">Semua</option>
+                <option value="active">Belum Selesai</option>
+                <option value="completed">Selesai</option>
+            </select>
+        </section>
+
+        <section id="notesList" class="notes-grid"></section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
